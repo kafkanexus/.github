@@ -7,6 +7,7 @@ organization. A repository that has its own copy of a file uses that copy instea
 | File                               | Purpose                                                     |
 | ---------------------------------- | ----------------------------------------------------------- |
 | `profile/README.md`                | The organization's public landing page                      |
+| `profile/images/`                  | Banner and screenshots used by the profile                  |
 | `CODE_OF_CONDUCT.md`               | Contributor Covenant 2.1                                    |
 | `CONTRIBUTING.md`                  | How to propose, build, test and submit changes              |
 | `SECURITY.md`                      | Private vulnerability reporting and response targets        |
@@ -14,4 +15,5 @@ organization. A repository that has its own copy of a file uses that copy instea
 | `.github/ISSUE_TEMPLATE/`          | Bug, compatibility and feature forms; blank issues disabled |
 | `.github/PULL_REQUEST_TEMPLATE.md` | Pull request checklist                                      |
 
-These defaults only take effect while this repository is **public**.
+These defaults and the profile only take effect while this repository is **public**. Members see the members-only
+profile from `kafkanexus/.github-private` in the meantime.
