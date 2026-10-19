@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/kafkanexus/kafka-nexus/security/advisories/new
+    about: Report privately. Never open a public issue for a security problem.
+  - name: Ask a question
+    url: https://github.com/kafkanexus/kafka-nexus/discussions
+    about: Usage questions, ideas and show-and-tell.
+  - name: Documentation
+    url: https://github.com/kafkanexus/kafka-nexus/blob/main/docs/README.md
+    about: Getting started, configuration, Kafka connections and troubleshooting.

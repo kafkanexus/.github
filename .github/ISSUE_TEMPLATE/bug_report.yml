@@ -1,0 +1,118 @@
+name: Bug report
+description: Something in Kafka Nexus doesn't work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. **Security problems go through the
+        [security policy](https://github.com/kafkanexus/.github/blob/main/SECURITY.md), not here.**
+
+        Remove credentials, API tokens, private hostnames and sensitive message payloads from everything you paste.
+  - type: input
+    id: version
+    attributes:
+      label: Kafka Nexus version
+      description: The Docker image tag or npm tarball version you installed, or the commit for a source checkout.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Web dashboard
+        - VS Code extension
+        - REST API
+        - WebSocket / live tail
+        - Daemon startup or configuration
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install Kafka Nexus?
+      options:
+        - Docker Compose / Docker image
+        - npm tarball
+        - From source
+    validations:
+      required: true
+  - type: dropdown
+    id: distribution
+    attributes:
+      label: Kafka distribution
+      options:
+        - Apache Kafka (self-managed)
+        - Confluent Platform
+        - Confluent Cloud
+        - Amazon MSK
+        - Redpanda
+        - Aiven
+        - Strimzi
+        - Other (say which below)
+    validations:
+      required: true
+  - type: input
+    id: kafka-version
+    attributes:
+      label: Kafka version
+      placeholder: "3.9.0, KRaft"
+    validations:
+      required: true
+  - type: dropdown
+    id: auth
+    attributes:
+      label: Connection security
+      multiple: true
+      options:
+        - PLAINTEXT
+        - TLS
+        - mTLS (client certificates)
+        - SASL/PLAIN
+        - SASL/SCRAM
+        - SASL/OAUTHBEARER
+        - AWS MSK IAM
+        - Schema Registry in use
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect to a cluster with ...
+        2. Open the topic ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the error code from the UI or API response if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Daemon logs
+      description: Relevant lines only, with secrets removed. Pasted text is formatted as a log automatically.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I removed credentials, tokens and sensitive data from this report.
+          required: true

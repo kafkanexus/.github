@@ -1,0 +1,59 @@
+name: Compatibility report
+description: Tell us how Kafka Nexus behaves on a platform or setup we haven't verified.
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Kafka Nexus is verified against a specific set of brokers and auth modes; see
+        [Kafka connections](https://github.com/kafkanexus/kafka-nexus/blob/main/docs/kafka-connections.md). Reports from
+        other setups (Confluent Cloud, Redpanda, MSK IAM, mTLS, other Kafka versions, ...) help us widen that list,
+        **including "it just works" reports**.
+  - type: input
+    id: version
+    attributes:
+      label: Kafka Nexus version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and version
+      placeholder: "Redpanda 24.2, Confluent Cloud (Standard), Kafka 4.0 KRaft, ..."
+    validations:
+      required: true
+  - type: input
+    id: auth
+    attributes:
+      label: Connection security
+      placeholder: "SASL/SCRAM-SHA-512 over TLS, AWS MSK IAM, mTLS, ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Everything I tried works
+        - Works with problems (details below)
+        - Does not work
+    validations:
+      required: true
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: What did you try?
+      options:
+        - label: Connect and browse brokers, topics and partitions
+        - label: Tail messages
+        - label: Produce messages
+        - label: Consumer groups and lag
+        - label: Topic configuration changes
+        - label: ACLs
+        - label: Schema Registry decoding (Avro / Protobuf / JSON Schema)
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What went wrong, error codes, relevant daemon log lines (secrets removed), configuration notes.
